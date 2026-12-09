@@ -1,0 +1,9 @@
+smartapi-python
+pyotp
+requests
+pandas
+numpy
+matplotlib
+logzero
+websocket-client
+pycryptodome
