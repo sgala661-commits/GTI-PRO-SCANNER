@@ -34,7 +34,7 @@ class AngelClient:
             "todate": end.strftime("%Y-%m-%d %H:%M"),
         }
         # Small pause between requests to reduce the chance of rate limiting.
-        time.sleep(0.40)
+        time.sleep(1.20)
         last_error = None
         for attempt in range(3):
             try:
