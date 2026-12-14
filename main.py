@@ -56,6 +56,10 @@ def main():
         try:
             result = scan_instrument(client, instrument)
             if result:
+    result["scan_mode"] = scan_mode
+    result["signal_type"] = (
+        "LIVE SIGNAL" if market_open else "NEXT DAY WATCHLIST"
+    )
                 result["option_view"] = option_view(result)
                 signals.append(result)
             if idx % 25 == 0:
