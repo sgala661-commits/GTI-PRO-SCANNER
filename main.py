@@ -24,7 +24,7 @@ def env_required(name):
 def main():
     now = datetime.now(IST)
     if now.weekday() >= 5 or not (now.hour > 9 or (now.hour == 9 and now.minute >= 15)) or (now.hour > 15 or (now.hour == 15 and now.minute > 30)):
-        log.info("Outside NSE market hours. Exiting.")
+        log.info("Outside NSE market hours. Running AFTER-MARKET analysis.")
         return
 
     client = AngelClient(
