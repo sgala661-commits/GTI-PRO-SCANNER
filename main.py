@@ -71,7 +71,7 @@ def main():
     signals.sort(key=lambda x: x.get("score", 0), reverse=True)
     log.info("Scan complete. signals=%d errors=%d", len(signals), len(errors))
 
-    send_summary(signals, errors)
+    send_summary(signals, errors, scan_mode)
     # Telegram charts are capped to avoid flooding the channel.
     for signal in signals[:int(os.getenv("MAX_CHARTS", "8"))]:
         try:
