@@ -3,6 +3,7 @@ import requests
 MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
 
 def load_fno_universe():
+universe = universe[:50]
     response = requests.get(MASTER_URL, timeout=45)
     response.raise_for_status()
     instruments = response.json()
