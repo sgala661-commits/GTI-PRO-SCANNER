@@ -13,7 +13,10 @@ def send_summary(signals, errors):
     if not signals:
         text = f"GTI PRO: No strong signals this run. Scan errors: {len(errors)}"
     else:
-        lines = [f"GTI PRO V5 | Strong signals: {len(signals)} | Errors: {len(errors)}"]
+        mode = signals[0].get("scan_mode", "LIVE")
+label = "NEXT DAY WATCHLIST" if mode == "AFTER-MARKET" else "LIVE SIGNALS"
+
+lines = [f"GTI PRO V5 | {label} | Strong signals: {len(signals)} | Errors: {len(errors)}"]
         for s in signals[:35]:
             lines.append(
                 f'{s["symbol"]} | {s["signal"]} | Entry {s["entry"]:.2f} | '
