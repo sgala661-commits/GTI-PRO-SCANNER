@@ -23,9 +23,11 @@ class AngelClient:
             raise RuntimeError(f"Angel One login failed: {response}")
         return response
 
+    
     def candles(self, token, interval, days=4):
         end = datetime.now(IST)
         start = end - timedelta(days=days)
+
         params = {
             "exchange": "NSE",
             "symboltoken": str(token),
@@ -33,19 +35,43 @@ class AngelClient:
             "fromdate": start.strftime("%Y-%m-%d %H:%M"),
             "todate": end.strftime("%Y-%m-%d %H:%M"),
         }
-        # Small pause between requests to reduce the chance of rate limiting.
-        time.sleep(1.20)
+
         last_error = None
-        for attempt in range(3):
+
+        for attempt in range(4):
             try:
+                # Reduce API request frequency
+                time.sleep(1.8)
+
                 response = self.api.getCandleData(params)
-                if not isinstance(response, dict) or not response.get("status"):
+
+                if not isinstance(response, dict):
                     raise RuntimeError(str(response))
+
+                if not response.get("status"):
+                    raise RuntimeError(str(response))
+
                 rows = response.get("data") or []
+
                 if len(rows) < 35:
-                    raise RuntimeError(f"Not enough candles ({len(rows)}) for {interval}")
+                    raise RuntimeError(
+                        f"Not enough candles: {len(rows)}"
+                    )
+
                 return rows
+
             except Exception as exc:
                 last_error = exc
-                time.sleep(1.5 * (attempt + 1))
-        raise RuntimeError(f"Candle request failed: {last_error}")
+                error_text = str(exc).lower()
+
+                if "rate" in error_text or "access denied" in error_text:
+                    wait_time = min(10 * (attempt + 1), 40)
+                else:
+                    wait_time = 3 * (attempt + 1)
+
+                time.sleep(wait_time)
+
+        raise RuntimeError(
+            f"Candle request failed after retries: {last_error}"
+        )
+
