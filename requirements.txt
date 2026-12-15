@@ -7,3 +7,4 @@ matplotlib
 logzero
 websocket-client
 pycryptodome
+google-genai
